@@ -27,10 +27,11 @@
       display: flex;
       justify-content: center;
       height: 100vh;
+      height: 100dvh;
       overflow: hidden;
-      position: relative;
+      position: fixed;
+      inset: 0;
     }
-
     /* Falling Flowers Background Layer */
     #flower-layer {
       position: fixed;
@@ -98,7 +99,8 @@
       flex-direction: column;
       width: 100%;
       max-width: 500px;
-      height: 100vh;
+      height: 100%;
+      max-height: 100dvh;
       background: var(--glass-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -207,11 +209,12 @@
     /* Input Bar */
     form {
       display: flex;
-      padding: 12px;
-      background: rgba(28, 15, 42, 0.75);
+      padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+      background: rgba(28, 15, 42, 0.85);
       border-top: 1px solid var(--glass-border);
       gap: 8px;
       align-items: center;
+      flex-shrink: 0;
     }
 
     #img-btn {
